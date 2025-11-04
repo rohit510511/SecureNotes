@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}{{ note.title }} - SecureNotes{% endblock %}
+
+{% block content %}
+<div class="header">
+    <div class="logo">🔐 SecureNotes</div>
+</div>
+
+<div class="note-card">
+    <div class="note-title">{{ note.title }}</div>
+    <div class="note-body">{{ note.body }}</div>
+</div>
+
+{% if "FLAG{" in note.body %}
+<div class="flag-container">
+    🎉 CONGRATULATIONS! 🎉<br>
+    You found the CTF flag!
+</div>
+{% endif %}
+
+<div class="nav-links">
+    <a href="{{ url_for('index') }}">🏠 Home</a>
+    <a href="{{ url_for('my_notes') }}">📝 My Notes</a>
+</div>
+{% endblock %}

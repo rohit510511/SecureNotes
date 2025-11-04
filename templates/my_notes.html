@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}My Notes - SecureNotes{% endblock %}
+
+{% block content %}
+<div class="header">
+    <div class="logo">🔐 SecureNotes</div>
+    <div class="subtitle">Notes for {{ user }}</div>
+</div>
+
+<ul class="note-list">
+{% for nid, note in notes %}
+    <li>
+        <a href="{{ url_for('view_note', note_id=nid) }}">
+            📄 Note {{ nid }} - {{ note.title }}
+        </a>
+    </li>
+{% endfor %}
+</ul>
+
+{% if not notes %}
+<div class="hint">
+    <strong>📝 No notes found!</strong><br>
+    You don't have any notes yet. But maybe there are some notes you can access directly...
+</div>
+{% endif %}
+
+<div class="nav-links">
+    <a href="{{ url_for('index') }}">🏠 Home</a>
+    <a href="{{ url_for('logout') }}">🚪 Logout</a>
+</div>
+{% endblock %}

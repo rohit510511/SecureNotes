@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - SecureNotes{% endblock %}
+
+{% block content %}
+<div class="header">
+    <div class="logo">🔐 SecureNotes</div>
+    <div class="subtitle">Welcome back, {{ user }}!</div>
+</div>
+
+<div class="nav-links">
+    <a href="{{ url_for('my_notes') }}">📝 My Notes</a>
+    <a href="{{ url_for('logout') }}">🚪 Logout</a>
+</div>
+
+<div class="hint">
+    <strong>🎯 CTF Challenge:</strong><br>
+    Can you find the hidden flag? Try visiting different notes using the URL pattern: <code>/note/&lt;id&gt;</code><br>
+    <em>Hint: Not all notes might be visible in your notes list...</em>
+</div>
+{% endblock %}
